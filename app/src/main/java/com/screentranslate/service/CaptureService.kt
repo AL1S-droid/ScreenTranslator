@@ -48,7 +48,7 @@ class CaptureService : Service() {
                 ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION
             )
         } else {
-            ServiceCompat.startForeground(this, AppConstants.NOTIF_CAPTURE, notification)
+            ServiceCompat.startForeground(this, AppConstants.NOTIF_CAPTURE, notification, 0)
         }
 
         // 从 intent 读取 MediaProjection 授权结果并初始化采集管线
