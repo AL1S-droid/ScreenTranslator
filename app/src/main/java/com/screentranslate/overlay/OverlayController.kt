@@ -145,6 +145,29 @@ class OverlayController(private val context: Context) {
         bubbleWindow?.removeAllViews()
     }
 
+    /** 在屏幕顶部居中显示一条状态提示（如“正在下载翻译模型…”），数秒后自动消失 */
+    fun showStatusBubble(message: String) {
+        val container = ensureBubbleWindow() ?: return
+        container.findViewWithTag<TextView>("status_bubble")?.let { container.removeView(it) }
+        val tv = TextView(context).apply {
+            tag = "status_bubble"
+            text = message
+            textSize = 13f
+            setTextColor(Color.WHITE)
+            setPadding(dp(14), dp(9), dp(14), dp(9))
+            background = GradientDrawable().apply {
+                setColor(Color.argb(230, 33, 33, 33))
+                cornerRadius = dp(20).toFloat()
+            }
+        }
+        container.addView(tv, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.WRAP_CONTENT,
+            FrameLayout.LayoutParams.WRAP_CONTENT,
+            Gravity.TOP or Gravity.CENTER_HORIZONTAL
+        ).apply { topMargin = dp(90) })
+        tv.postDelayed({ runCatching { container.removeView(tv) } }, 6000)
+    }
+
     private fun ensureBubbleWindow(): FrameLayout? {
         bubbleWindow?.let { return it }
         val container = FrameLayout(context)
