@@ -16,6 +16,7 @@ import com.screentranslate.core.SettingsStore
 import com.screentranslate.detect.LanguageDetector
 import com.screentranslate.ocr.MlKitOcr
 import com.screentranslate.overlay.OverlayController
+import com.screentranslate.translate.MlKitTranslator
 import com.screentranslate.translate.Translator
 import com.screentranslate.translate.TranslatorFactory
 import kotlinx.coroutines.CoroutineScope
@@ -79,6 +80,10 @@ object TranslationEngine {
     /** 设置变更后重建翻译器（切换后端/API Key 时调用） */
     fun refreshTranslator() {
         translator = TranslatorFactory.create(settings)
+        // ML Kit 首次下载模型时，给用户可见提示
+        (translator as? MlKitTranslator)?.onModelDownloading = {
+            overlay.showStatusBubble("正在下载翻译模型，请稍候…")
+        }
         synchronized(recent) { recent.clear() }
     }
 
