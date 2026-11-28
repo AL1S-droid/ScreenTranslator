@@ -22,9 +22,12 @@
     <string name="mode_selection">选区翻译</string>
     <string name="mode_overlay_only">仅悬浮显示</string>
     <string name="section_backend">翻译引擎</string>
-    <string name="backend_mlkit">设备端 ML Kit（离线，推荐）</string>
+    <string name="backend_baidu">百度翻译（云端，推荐）</string>
+    <string name="backend_mlkit">设备端 ML Kit（需谷歌服务）</string>
     <string name="backend_cloud">Google 云翻译（需 API Key）</string>
     <string name="backend_offline_dict">离线词典（演示兜底）</string>
+    <string name="baidu_appid_hint">百度翻译 APP ID</string>
+    <string name="baidu_secret_hint">百度翻译密钥</string>
     <string name="api_key_hint">Google Cloud Translation API Key</string>
     <string name="show_source">显示原文</string>
     <string name="bubble_opacity">气泡不透明度</string>
