@@ -1,7 +1,5 @@
 name: Build APK
 
-# 在 x86-64 runner 上构建 debug APK。
-# 手动触发（Actions 页面 Run workflow），或推送到任意分支时触发。
 on:
   workflow_dispatch:
   push:
@@ -24,8 +22,12 @@ jobs:
         with:
           gradle-version: 8.2
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Ensure Android SDK components
+        run: |
+          SDKM=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager 2>/dev/null | head -1)
+          echo "sdkmanager: $SDKM"
+          yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+          "$SDKM" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
