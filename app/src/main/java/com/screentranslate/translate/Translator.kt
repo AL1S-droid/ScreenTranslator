@@ -28,6 +28,7 @@ interface Translator {
 object TranslatorFactory {
     fun create(settings: SettingsStore): Translator {
         val base: Translator = when (settings.backend) {
+            SettingsStore.Backend.BAIDU -> BaiduTranslator(settings.baiduAppId, settings.baiduSecretKey)
             SettingsStore.Backend.MLKIT -> MlKitTranslator()
             SettingsStore.Backend.GOOGLE_CLOUD -> GoogleCloudTranslator(settings.googleApiKey)
             SettingsStore.Backend.OFFLINE_DICT -> OfflineDictionaryTranslator()
