@@ -29,11 +29,17 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private val settings by lazy { SettingsStore.get(this) }
 
+    private var captureAuthorized = false
+
     private val projectionLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == RESULT_OK && result.data != null) {
+                captureAuthorized = true
                 startCaptureService(result.resultCode, result.data!!)
+                toast("屏幕采集已授权")
+                updatePermissionButtons()
             } else {
+                captureAuthorized = false
                 toast("未授予屏幕采集，OCR 兜底与选区翻译不可用")
             }
         }
@@ -143,8 +149,8 @@ class MainActivity : AppCompatActivity() {
     private fun updatePermissionButtons() {
         setButtonGranted(binding.btnOverlay, hasOverlayPermission())
         setButtonGranted(binding.btnAccessibility, isAccessibilityEnabled())
-        // 屏幕采集每次都要重新授权，因此始终显示“去开启”
-        binding.btnCapture.text = getString(R.string.btn_grant)
+        // 屏幕采集每次会话重新授权；授权成功后显示"已授权"
+        binding.btnCapture.text = getString(if (captureAuthorized) R.string.btn_granted else R.string.btn_grant)
         binding.btnNotification.isEnabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
     }
 
@@ -184,6 +190,7 @@ class MainActivity : AppCompatActivity() {
     private fun stopTranslation() {
         settings.enabled = false
         settings.paused = false
+        captureAuthorized = false
         stopService(Intent(this, OverlayService::class.java))
         stopService(Intent(this, CaptureService::class.java))
         TranslationEngine.stop()
