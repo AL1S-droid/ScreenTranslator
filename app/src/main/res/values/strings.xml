@@ -1,0 +1,53 @@
+<resources>
+    <string name="app_name">屏幕翻译</string>
+    <string name="accessibility_service_label">屏幕翻译（无障碍文本读取）</string>
+    <string name="accessibility_service_description">本服务仅读取当前屏幕上的英文、日文文本节点，用于将其翻译为中文悬浮显示。不会修改界面、不会模拟点击、不会记录任何屏幕内容。</string>
+
+    <!-- 权限卡片 -->
+    <string name="permission_overlay_title">悬浮窗权限</string>
+    <string name="permission_overlay_desc">用于在其它应用上方显示译文气泡与控制球。</string>
+    <string name="permission_accessibility_title">无障碍服务</string>
+    <string name="permission_accessibility_desc">用于读取屏幕文本节点（首选方案，无需截屏）。</string>
+    <string name="permission_capture_title">屏幕采集授权</string>
+    <string name="permission_capture_desc">仅当文本节点不可用（图片/游戏/视频）或使用“选区翻译”时，用于 OCR 兜底。</string>
+    <string name="permission_notification_title">通知权限（Android 13+）</string>
+    <string name="permission_notification_desc">前台服务需要常驻通知以保持运行。</string>
+
+    <string name="btn_grant">去开启</string>
+    <string name="btn_granted">已开启</string>
+
+    <!-- 翻译设置 -->
+    <string name="section_mode">翻译模式</string>
+    <string name="mode_full">全文翻译</string>
+    <string name="mode_selection">选区翻译</string>
+    <string name="mode_overlay_only">仅悬浮显示</string>
+    <string name="section_backend">翻译引擎</string>
+    <string name="backend_mlkit">设备端 ML Kit（离线，推荐）</string>
+    <string name="backend_cloud">Google 云翻译（需 API Key）</string>
+    <string name="backend_offline_dict">离线词典（演示兜底）</string>
+    <string name="api_key_hint">Google Cloud Translation API Key</string>
+    <string name="show_source">显示原文</string>
+    <string name="bubble_opacity">气泡不透明度</string>
+
+    <string name="btn_start">开始翻译</string>
+    <string name="btn_stop">停止翻译</string>
+    <string name="status_stopped">未运行</string>
+    <string name="status_running">运行中</string>
+
+    <!-- 控制球 -->
+    <string name="control_paused">已暂停</string>
+    <string name="control_running">翻译中</string>
+
+    <!-- 选区 -->
+    <string name="selection_confirm">翻译此区域</string>
+    <string name="selection_cancel">取消</string>
+    <string name="selection_hint">拖动方框调整位置，拖动右下角调整大小</string>
+
+    <!-- 通知 -->
+    <string name="channel_overlay_name">翻译悬浮层</string>
+    <string name="channel_capture_name">屏幕采集</string>
+    <string name="notif_overlay_title">屏幕翻译运行中</string>
+    <string name="notif_overlay_text">点按控制球可暂停/继续</string>
+    <string name="notif_capture_title">屏幕采集已开启</string>
+    <string name="notif_capture_text">用于 OCR 兜底与选区翻译</string>
+</resources>
