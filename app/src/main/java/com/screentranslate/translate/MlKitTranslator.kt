@@ -23,6 +23,11 @@ class MlKitTranslator : Translator {
 
     private val mutex = Mutex()
 
+    /** 首次下载模型时回调（用于给用户可见提示） */
+    @Volatile var onModelDownloading: (() -> Unit)? = null
+
+    @Volatile private var modelDownloaded = false
+
     // 懒加载的翻译客户端（按语言对缓存）
     private val enToZh by lazy {
         Translation.getClient(
@@ -63,9 +68,11 @@ class MlKitTranslator : Translator {
         client: com.google.mlkit.nl.translate.Translator,
         text: String
     ): String? {
-        // 下载模型（已缓存则立即返回）
-        val conditions = DownloadConditions.Builder().requireWifi().build()
+        // 下载模型（已缓存则立即返回）；不限制 WiFi，移动网络也能下载
+        val conditions = DownloadConditions.Builder().build()
+        if (!modelDownloaded) onModelDownloading?.invoke()
         client.downloadModelIfNeeded(conditions).await()
+        modelDownloaded = true
         return client.translate(text).await()
     }
 
