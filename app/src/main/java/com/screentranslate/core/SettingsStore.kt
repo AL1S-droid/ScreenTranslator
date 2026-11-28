@@ -35,11 +35,11 @@ class SettingsStore private constructor(context: Context) {
         set(v) = prefs.edit().putString(KEY_BACKEND, v.name).apply()
 
     var baiduAppId: String
-        get() = prefs.getString(KEY_BAIDU_APP_ID, "20261128002724744") ?: ""
+        get() = prefs.getString(KEY_BAIDU_APP_ID, "") ?: ""
         set(v) = prefs.edit().putString(KEY_BAIDU_APP_ID, v).apply()
 
     var baiduSecretKey: String
-        get() = prefs.getString(KEY_BAIDU_SECRET, "Rt1P49cI2tQe4oDRTEFv") ?: ""
+        get() = prefs.getString(KEY_BAIDU_SECRET, "") ?: ""
         set(v) = prefs.edit().putString(KEY_BAIDU_SECRET, v).apply()
 
     var googleApiKey: String
