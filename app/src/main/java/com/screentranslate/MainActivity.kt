@@ -66,6 +66,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupBackendSpinner() {
         val labels = listOf(
+            getString(R.string.backend_baidu),
             getString(R.string.backend_mlkit),
             getString(R.string.backend_cloud),
             getString(R.string.backend_offline_dict)
@@ -83,12 +84,15 @@ class MainActivity : AppCompatActivity() {
         )
         binding.spinnerBackend.setSelection(
             when (settings.backend) {
-                SettingsStore.Backend.MLKIT -> 0
-                SettingsStore.Backend.GOOGLE_CLOUD -> 1
-                SettingsStore.Backend.OFFLINE_DICT -> 2
+                SettingsStore.Backend.BAIDU -> 0
+                SettingsStore.Backend.MLKIT -> 1
+                SettingsStore.Backend.GOOGLE_CLOUD -> 2
+                SettingsStore.Backend.OFFLINE_DICT -> 3
             }
         )
         binding.etApiKey.setText(settings.googleApiKey)
+        binding.etBaiduAppId.setText(settings.baiduAppId)
+        binding.etBaiduSecret.setText(settings.baiduSecretKey)
         binding.switchShowSource.isChecked = settings.showSource
         binding.seekOpacity.progress = ((settings.bubbleOpacity - 0.5f) / 0.5f * 10).toInt()
     }
@@ -212,10 +216,13 @@ class MainActivity : AppCompatActivity() {
             else -> SettingsStore.TranslateMode.FULL
         }
         settings.backend = when (binding.spinnerBackend.selectedItemPosition) {
-            1 -> SettingsStore.Backend.GOOGLE_CLOUD
-            2 -> SettingsStore.Backend.OFFLINE_DICT
-            else -> SettingsStore.Backend.MLKIT
+            1 -> SettingsStore.Backend.MLKIT
+            2 -> SettingsStore.Backend.GOOGLE_CLOUD
+            3 -> SettingsStore.Backend.OFFLINE_DICT
+            else -> SettingsStore.Backend.BAIDU
         }
+        settings.baiduAppId = binding.etBaiduAppId.text?.toString()?.trim() ?: ""
+        settings.baiduSecretKey = binding.etBaiduSecret.text?.toString()?.trim() ?: ""
         settings.googleApiKey = binding.etApiKey.text?.toString()?.trim() ?: ""
         settings.showSource = binding.switchShowSource.isChecked
         settings.bubbleOpacity = 0.5f + binding.seekOpacity.progress / 10f * 0.5f
