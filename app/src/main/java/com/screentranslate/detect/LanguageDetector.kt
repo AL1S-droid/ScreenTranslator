@@ -59,6 +59,7 @@ object LanguageDetector {
                     "ja" -> return Language.JA
                     "en" -> return Language.EN
                     "zh" -> return Language.ZH
+                    else -> {}
                 }
             }
         }
