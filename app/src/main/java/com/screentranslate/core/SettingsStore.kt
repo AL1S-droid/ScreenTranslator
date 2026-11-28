@@ -11,7 +11,7 @@ class SettingsStore private constructor(context: Context) {
 
     enum class TranslateMode { FULL, SELECTION, OVERLAY_ONLY }
 
-    enum class Backend { MLKIT, GOOGLE_CLOUD, OFFLINE_DICT }
+    enum class Backend { BAIDU, MLKIT, GOOGLE_CLOUD, OFFLINE_DICT }
 
     private val prefs: SharedPreferences =
         context.applicationContext.getSharedPreferences(AppConstants.PREFS_NAME, Context.MODE_PRIVATE)
@@ -31,8 +31,16 @@ class SettingsStore private constructor(context: Context) {
         set(v) = prefs.edit().putString(KEY_MODE, v.name).apply()
 
     var backend: Backend
-        get() = Backend.valueOf(prefs.getString(KEY_BACKEND, Backend.MLKIT.name)!!)
+        get() = Backend.valueOf(prefs.getString(KEY_BACKEND, Backend.BAIDU.name)!!)
         set(v) = prefs.edit().putString(KEY_BACKEND, v.name).apply()
+
+    var baiduAppId: String
+        get() = prefs.getString(KEY_BAIDU_APP_ID, "20261128002724744") ?: ""
+        set(v) = prefs.edit().putString(KEY_BAIDU_APP_ID, v).apply()
+
+    var baiduSecretKey: String
+        get() = prefs.getString(KEY_BAIDU_SECRET, "Rt1P49cI2tQe4oDRTEFv") ?: ""
+        set(v) = prefs.edit().putString(KEY_BAIDU_SECRET, v).apply()
 
     var googleApiKey: String
         get() = prefs.getString(KEY_API_KEY, "") ?: ""
@@ -71,6 +79,8 @@ class SettingsStore private constructor(context: Context) {
         private const val KEY_MODE = "mode"
         private const val KEY_BACKEND = "backend"
         private const val KEY_API_KEY = "google_api_key"
+        private const val KEY_BAIDU_APP_ID = "baidu_app_id"
+        private const val KEY_BAIDU_SECRET = "baidu_secret"
         private const val KEY_SHOW_SOURCE = "show_source"
         private const val KEY_OPACITY = "opacity"
         private const val KEY_CONTROL_X = "control_x"
