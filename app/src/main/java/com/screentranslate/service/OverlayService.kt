@@ -31,7 +31,7 @@ class OverlayService : Service() {
                 ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
             )
         } else {
-            ServiceCompat.startForeground(this, AppConstants.NOTIF_OVERLAY, notification)
+            ServiceCompat.startForeground(this, AppConstants.NOTIF_OVERLAY, notification, 0)
         }
         TranslationEngine.start()
         return START_STICKY
